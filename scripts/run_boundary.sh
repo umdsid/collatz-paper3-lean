@@ -13,6 +13,10 @@ python3 -I code/n10_families.py "build/longsurv_${LOGM}_${R0}.csv" "build/n10_fa
 ./build/treelaw 20 20000000 3000000 7 > "build/treelaw_20.txt"
 python3 -I code/n11_treelaw_compare.py "build/longsurv_${LOGM}_${R0}.csv" build/treelaw_20.txt "build/n10_families_${LOGM}_${R0}.txt" "$R0" > "build/n11_treelaw_${LOGM}_${R0}.txt"
 cat "build/n11_treelaw_${LOGM}_${R0}.txt"
+(cd code && g++ -O3 -std=c++17 -o ../build/leafcover leafcover.cpp && g++ -O3 -std=c++17 -o ../build/leafcheck leafcheck.cpp) || { echo "compilation of the leaf programs failed"; exit 1; }
+./build/leafcover 13 > build/leaves_cover.txt
+./build/leafcheck 31 > build/leaves_check.txt
+cat build/leaves_cover.txt build/leaves_check.txt
 mkdir -p results
-cp "build/n8_boundary_report_${LOGM}_${R0}.txt" "build/n9_diagnose_${LOGM}_${R0}.txt" "build/n10_families_${LOGM}_${R0}.txt" "build/n11_treelaw_${LOGM}_${R0}.txt" build/treelaw_20.txt results/
+cp "build/n8_boundary_report_${LOGM}_${R0}.txt" "build/n9_diagnose_${LOGM}_${R0}.txt" "build/n10_families_${LOGM}_${R0}.txt" "build/n11_treelaw_${LOGM}_${R0}.txt" build/treelaw_20.txt build/leaves_cover.txt build/leaves_check.txt results/
 echo "reports copied to results/"

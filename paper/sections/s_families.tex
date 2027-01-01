@@ -244,3 +244,73 @@ $\chi^2$ (10 dof) & --- & $16.2$ & $401.5$\\
 The covering model reproduces the whole offspring law and the whole tree-size law (Tables~\ref{tab:fam2} and~\ref{tab:fam3}), with no fitted parameter, while the Poisson and Borel laws with the same mean are rejected by a wide margin. The two $\chi^2$ statistics treat the elements, respectively the trees, as independent, which overstates their significance because of the clustering seen in the previous paragraph; they should be read as a measure of distance rather than as $p$-values. The visible discrepancies are the ones the truncation predicts: the model's mean number of predecessors is $0.5122$ instead of $0.5172$, the missing mass $0.0050$ sits in the balls of words of length above~$20$, and the observed proportion of elements with four or more predecessors ($0.0014$, that is $31$ of the $21\,995$ elements) is above the model's ($0.0007$); this class is the one that the deeper balls feed, and the sample is too small to separate the truncation from a fluctuation. The mean size of the model's trees is $2.050$ against the exact value $1/(1-m)=2.071$ for the same reason. The observed class means ($0.4538$ and $1.0964$) are within $0.3\%$ of the untruncated predictions of Proposition~\ref{prop:means}(iii) ($0.4520$ and $1.0995$) and differ from the truncated model by the missing mass.
 
 The under-dispersion of the offspring law (variance $0.355$ against $0.517$ for a Poisson law of the same mean) has a simple origin. For $x\equiv2\pmod 3$ the word $(1)$ always contributes the predecessor $(2x-1)/3$, so the offspring number is at least one and mostly equal to one; for $x\equiv1\pmod3$ it is $0$ with probability $0.597$; for $x\equiv0\pmod 3$ it is zero. A mixture of three narrow laws centred at $0$, $0.44$ and $1.09$ has a smaller variance than a Poisson law with the overall mean. The consequence for trees is that a tree has size $1$ less often than the Borel law says and size $2$ more often: an element has no predecessor with probability $0.532$, not $e^{-m}=0.596$.
+
+\subsection{Leaves of the ancestry forest and the smallest counterexample}\label{sec:leaves}
+The direction of ancestry matters for the conjecture. An ancestor with a word in $\Om$ is smaller than $x$ (Lemma~\ref{lem:survanc}), and its orbit passes through $x$. Hence whatever happens to the orbit of $x$ happens to the orbit of the ancestor. This subsection isolates the integers that have no such ancestor and records what follows.
+
+Throughout, $T(n)=(3n+1)/2^{a}$ with $a=v_2(3n+1)$ is the accelerated map on odd integers, and an \emph{ancestor} of an odd integer $x$ is an odd integer $n'$ with $T^s(n')=x$ for some $s\ge1$. A \emph{survivor ancestor} is an ancestor whose valuation word lies in $\Om$. By Lemma~\ref{lem:ancestor}, the odd integer $x\ge2$ has a survivor ancestor with word $w\in\Om_s$ if and only if $x\in B(w)$ and $2^Kx>C(w)$.
+
+\begin{definition}[Leaf]\label{def:leaf}
+An odd integer $x\ge3$ is a \emph{leaf} if it has no survivor ancestor. Equivalently, $x\notin B(w)$ for every $w\in\Om$ with $2^{K(w)}x>C(w)$, that is, in the notation of Proposition~\ref{prop:treelaw}, $K(x)=0$ for the $3$-adic point $x$ (with the positivity proviso, which is vacuous for $x\ge2$ in every case listed below).
+\end{definition}
+
+The multiples of $3$ are leaves, since $T(n')\equiv0\pmod3$ is impossible. An odd $x\ge5$ with $x\equiv2\pmod 3$ is never a leaf: the word $(1)$ gives $n'=(2x-1)/3<x$. The classes $x\equiv1\pmod3$ are split by the longer words.
+
+\begin{proposition}[Density of leaves]\label{prop:leafdensity}
+For $S\ge1$ let $\Lambda_S=\mathbb Z_3\setminus\bigcup_{w\in\Om,\,|w|\le S}B(w)$ and $\Lambda=\bigcap_S\Lambda_S$, a closed set.
+\begin{enumerate}[(i)]
+\item The set of odd leaves has upper density (among the odd integers) at most $\mu(\Lambda_S)$ for every $S$, hence at most $\mu(\Lambda)$. Within the classes $x\equiv0,1,2\pmod3$ the upper densities are at most $1$, $3\mu(\Lambda\cap\{x\equiv1\})$ and $0$.
+\item Let $\sg(n)$ be, as in Section~\ref{sec:integers}, the number of steps for which the valuation word of $n$ stays in $\Om$, and suppose that $N^{-1}\sum_{n<N,\ \sg(n)>S}\sg(n)\to0$ as $S\to\infty$, uniformly in $N$. Then the odd leaves have natural density exactly $\mu(\Lambda)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Let $D_S$ be the set of odd $x$ with a survivor ancestor whose word has length at most $S$. The finitely many words involved have thresholds $C(w)/2^{K}$, so beyond the largest of them membership in $D_S$ is decided by $x$ modulo $3^S$ alone, and the odd integers are equidistributed among the residue classes modulo $3^S$. Hence $D_S$ has density $\mu\bigl(\bigcup_{|w|\le S}B(w)\bigr)=1-\mu(\Lambda_S)$. Leaves are disjoint from $D_S$, which gives the bound; the class statements follow from Remark~\ref{rem:balls} as before: the word $(1)$ covers the class $x\equiv2$ and nothing covers $x\equiv0$.
+
+(ii) Let $E_S(N)$ be the set of odd $x\le N$ that have a survivor ancestor but none of length at most $S$. Each $x\in E_S(N)$ equals $T^s(n')$ for an odd $n'<x\le N$ with $S<s<\sg(n')$, and $n'$ determines $x$ once $s$ is given. So $|E_S(N)|\le\sum_{n'<N,\ \sg(n')>S}\sg(n')=o_S(1)N$ by the assumption. Hence the lower density of the leaves is at least $\mu(\Lambda_S)-o_S(1)$, and letting $S\to\infty$ gives $\mu(\Lambda)$, because $\mu(\Lambda_S)\downarrow\mu(\Lambda)$.
+\end{proof}
+
+\begin{proposition}[Congruence restrictions]\label{prop:sieve}
+Every odd leaf $n\ge2$ avoids the following residue classes.
+\begin{center}\small
+\begin{tabular}{clc}
+\toprule
+modulus & primitive word $w$ & excluded residue of $n$\\
+\midrule
+$3$ & $(1)$ & $2$\\
+$9$ & $(1,2)$ & $4$\\
+$81$ & $(1,1,2,2)$ & $10$\\
+$729$ & $(1,1,1,2,2,2)$ & $433$\\
+& $(1,1,2,1,2,2)$ & $604$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are all the classes that the primitive words of length at most $6$ remove. There are no primitive words of length $3$ or $5$, and the other primitive words of length at most $6$ have balls contained in the classes above:
+\begin{center}\small
+\begin{tabular}{lcl}
+\toprule
+primitive word $w$ & residue $\bar x(w)$ & contained in the class\\
+\midrule
+$(1,1,1,3)$ & $20\pmod{81}$ & $2\pmod 3$\\
+$(1,1,1,1,1,4)$ & $91\pmod{729}$ & $10\pmod{81}$\\
+$(1,1,1,1,3,2)$ & $319\pmod{729}$ & $4\pmod 9$\\
+$(1,1,1,1,2,3)$ & $410\pmod{729}$ & $2\pmod 3$\\
+$(1,1,1,2,1,3)$ & $524\pmod{729}$ & $2\pmod 3$\\
+$(1,1,2,1,1,3)$ & $695\pmod{729}$ & $2\pmod 3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of the eleven words the positivity condition $2^Kn>C(w)$ holds for $n\ge2$, since $C(w)/2^K<1.73$. The five classes of the first table have total density $\tfrac13+\tfrac19+\tfrac1{81}+\tfrac2{729}=0.4595$, so leaves lie in a set of density at most $0.5405$; enumeration of all primitive words up to length $20$ lowers this to $\mu(\Lambda_{20})=0.5323$.
+\end{proposition}
+\begin{proof}
+By Definition~\ref{def:leaf} and Lemma~\ref{lem:ancestor} a leaf avoids $B(w)$ for each $w\in\Om$ for which the positivity condition holds. The ball $B(w)$ is the class of $\bar x(w)=C(w)\,2^{-K}\bmod 3^s$, computed for each listed word; for $(1,2)$ it is $5\cdot8^{-1}\equiv4\pmod 9$, as in the worked example. Restricting to primitive words loses nothing: if $w=uv$ with $v\in\Om$ a proper suffix and $x\in B(w)$, then the point $T^{|u|}(n')$ is an odd positive integer whose orbit follows $v$ up to $x$, so $x\in B(v)$, and $B(w)\subset B(v)$.
+\end{proof}
+The first row is the elementary restriction $n\not\equiv2\pmod3$. The restrictions hold for every odd integer $n\ge2$, in particular for every integer in the range covered by the sieve.
+
+\begin{corollary}[Reformulation on the leaves]\label{cor:leafreform}
+Every odd integer reaches $1$ under $T$ if and only if every odd leaf reaches $1$.
+\end{corollary}
+\begin{proof}
+Suppose some odd integer does not reach $1$, and let $n_{\min}$ be the smallest one; $n_{\min}\ge3$. If $n_{\min}$ had a survivor ancestor $n'$, then $n'<n_{\min}$ by Lemma~\ref{lem:survanc}, and the orbit of $n'$ contains the orbit of $n_{\min}$, so $n'$ does not reach $1$ either, contradicting minimality. Thus $n_{\min}$ is a leaf that does not reach $1$. The converse is trivial.
+\end{proof}
+
+\paragraph{Numerical check.} The odd integers $x\in(2^k,2^{k+1})$ for $k=27,28,29,30$ were classified by an exhaustive sieve: $x$ is marked as having a smaller ancestor when it occurs in the ascending part of the orbit of an odd $n<x$ (the points before the orbit first falls below $n$). Every survivor ancestor is such an ancestor, so the unmarked integers form a subset of the leaves of Definition~\ref{def:leaf}. The fraction of unmarked integers is $1.0000$, $0.5940$, $0.0000$ in the classes $x\equiv0,1,2\pmod3$ and $0.5313$ overall, identical to four digits for each of the four ranges. The enumeration of primitive words to depth $20$ gives $\mu(\Lambda_{20})=0.5323$ overall and $0.5967$ for the class $x\equiv1$, which are upper bounds for $\mu(\Lambda)$. Since the unmarked integers are a subset of the leaves, the measured fractions indicate that the density of the leaves lies between $0.5313$ and $0.5323$; the gap of $0.0010$ is of the order of the mass of the balls of words longer than $20$ (Section~\ref{sec:treelaw}: $m-m_{20}=0.0050$, spread over overlapping balls). The fraction of elements of $\mathcal L_{150}(2^{35})$ with no predecessor, $0.5312$ (Table~\ref{tab:fam2}), agrees with the density of leaves among all odd integers. That agreement is the expected statement that the $2$-adic survival event and the $3$-adic leaf event are independent, which is exact at every finite level by the Chinese remainder theorem.

@@ -1,0 +1,22 @@
+OFFSPRING (depth <= 20, 20000000 samples): mean 0.5122 variance 0.3552
+  P(K=0) = 0.5323
+  P(K=1) = 0.4306
+  P(K=2) = 0.0305
+  P(K=3) = 0.0059
+  P(K=4) = 0.0006
+  P(K=5) = 0.0001
+  class x=0 mod 3: share 0.3334 mean 0.0000  P(K=0) 1.0000
+  class x=1 mod 3: share 0.3333 mean 0.4438  P(K=0) 0.5967
+  class x=2 mod 3: share 0.3332 mean 1.0929  P(K=0) 0.0000
+TREES (3000000 roots, truncation events 730, capped 0): mean size 2.0498, largest 43
+  P(size=1) = 0.5325
+  P(size=2) = 0.2353
+  P(size=3) = 0.1108
+  P(size=4) = 0.0488
+  P(size=5) = 0.0262
+  P(size=6) = 0.0148
+  P(size=7) = 0.0096
+  P(size=8) = 0.0064
+  P(size=9) = 0.0045
+  P(size=10) = 0.0031
+  P(size>=11) = 0.0080

@@ -200,7 +200,8 @@ def window_section(zex, datadir):
     out("   logM   r_w   C(r_w)          2^logM * Z_exact(r_w)    ratio     log2 C / (logM+1)")
     for lm, fn in [(24, 'sieve_small.csv'), (28, 'sieve_small.csv'), (32, 'sieve_small.csv'), (34, 'sieve_34.csv')]:
         path = datadir / fn
-        if not path.exists(): continue
+        if not path.exists():
+            out("   (missing data file %s; copy it from the Part II repository)" % fn); continue
         cnt = {}
         with open(path) as fh:
             for row in csv.reader(fh):

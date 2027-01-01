@@ -1,0 +1,13 @@
+depth<= 1  covered by some ball with 2^K<3^s: class1 0.0000 class2 1.0000 | survivor words only: class1 0.0000 class2 1.0000 | uncovered overall: all 0.6667 surv 0.6667
+depth<= 2  covered by some ball with 2^K<3^s: class1 0.3333 class2 1.0000 | survivor words only: class1 0.3333 class2 1.0000 | uncovered overall: all 0.5556 surv 0.5556
+depth<= 3  covered by some ball with 2^K<3^s: class1 0.3333 class2 1.0000 | survivor words only: class1 0.3333 class2 1.0000 | uncovered overall: all 0.5556 surv 0.5556
+depth<= 4  covered by some ball with 2^K<3^s: class1 0.3704 class2 1.0000 | survivor words only: class1 0.3704 class2 1.0000 | uncovered overall: all 0.5432 surv 0.5432
+depth<= 5  covered by some ball with 2^K<3^s: class1 0.3704 class2 1.0000 | survivor words only: class1 0.3704 class2 1.0000 | uncovered overall: all 0.5432 surv 0.5432
+depth<= 6  covered by some ball with 2^K<3^s: class1 0.3786 class2 1.0000 | survivor words only: class1 0.3786 class2 1.0000 | uncovered overall: all 0.5405 surv 0.5405
+depth<= 7  covered by some ball with 2^K<3^s: class1 0.3896 class2 1.0000 | survivor words only: class1 0.3896 class2 1.0000 | uncovered overall: all 0.5368 surv 0.5368
+depth<= 8  covered by some ball with 2^K<3^s: class1 0.3896 class2 1.0000 | survivor words only: class1 0.3896 class2 1.0000 | uncovered overall: all 0.5368 surv 0.5368
+depth<= 9  covered by some ball with 2^K<3^s: class1 0.3938 class2 1.0000 | survivor words only: class1 0.3938 class2 1.0000 | uncovered overall: all 0.5354 surv 0.5354
+depth<=10  covered by some ball with 2^K<3^s: class1 0.3938 class2 1.0000 | survivor words only: class1 0.3938 class2 1.0000 | uncovered overall: all 0.5354 surv 0.5354
+depth<=11  covered by some ball with 2^K<3^s: class1 0.3959 class2 1.0000 | survivor words only: class1 0.3959 class2 1.0000 | uncovered overall: all 0.5347 surv 0.5347
+depth<=12  covered by some ball with 2^K<3^s: class1 0.3993 class2 1.0000 | survivor words only: class1 0.3993 class2 1.0000 | uncovered overall: all 0.5336 surv 0.5336
+depth<=13  covered by some ball with 2^K<3^s: class1 0.3993 class2 1.0000 | survivor words only: class1 0.3993 class2 1.0000 | uncovered overall: all 0.5336 surv 0.5336

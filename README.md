@@ -20,6 +20,7 @@ Part II describes a starting value n through its 2-adic digits: the first K bina
 * An exact factorization of survivor words at their suffix records, which gives the mean number of immediate predecessors m = G/(1+G) = 0.51716, where G = sum over s of 3^(-s) times the number of survivor words of length s (G = 1.07108).
 * The complete offspring law and tree-size law, as the multiplicity of a covering of the 3-adic integers by primitive balls. The expected tree size is exactly 1/(1-m) by linearity of expectation, and the full laws are computed by recursion on 3-adic digits.
 * Agreement with all 21,995 odd integers below 2^35 whose orbits survive more than 150 steps, with no fitted parameter: ancestors per element 1.0627 against 1.0711 predicted, proportion of roots 0.4825 against 0.4828, mean tree size 2.073 against 2.071, and the full tree-size distribution against the covering model (chi-squared 16.2 on 10 degrees of freedom, against 401.5 for the Borel law).
+* The leaves of the ancestry forest: an odd integer has a smaller ancestor exactly when it lies in a 3-adic ball of a survivor word, so the odd integers with no smaller ancestor have a natural density (0.5313, by class: 1, 0.594 and 0 for the residues 0, 1, 2 modulo 3), given by the Haar measure of the complement of the union of the balls. The smallest counterexample to the conjecture, if one exists, is such a leaf, with explicit congruence restrictions modulo 3, 9, 81 and 729.
 * The 2-adic entrance law of long survivors is exact (cylinder occupation chi-squared per degree of freedom between 0.6 and 1.0), and the excess of the sieve tail at large r is carried by a few orbit families.
 
 The draft section is `paper/sections/s_families.tex`. The 3-adic transfer input is stated explicitly as a hypothesis in the text.
@@ -41,7 +42,7 @@ The first command builds the threaded sieve (`code/longsurv.cpp`), lists the odd
 * `paper/` the LaTeX draft
 * `scripts/` run and build scripts
 * `results/` reports from the runs quoted above
-* `data/` the list of long survivors used for them
+* `data/` the list of long survivors used for them, and the two tables of the Part II sieve (`sieve_small.csv`, `sieve_34.csv`) that the window-edge counts are compared with
 
 ## License
 
