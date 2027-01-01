@@ -1,0 +1,246 @@
+\section{Orbit families of long survivors and the covering of $\mathbb Z_3$}\label{sec:families}
+
+\noindent\textbf{Overview.} The survivor ensemble of Part~II describes a starting value through its $2$-adic digits: the first $K$ binary digits of $n$ determine the first $r$ valuations, and the words that stay above the wall are the cylinders of Section~\ref{sec:flow}. Reading the same relation $3^rn+C=2^Kx_r$ from the other end, the \emph{terminal} value $x_r$ is determined modulo $3^r$ by the word, and this is a $3$-adic statement. This section develops that second reading for the set of integers that survive a given number of steps. The main objects are the ancestors of an integer, that is, the integers whose orbit passes through it, and the clusters (families) that the ancestor relation produces among long survivors. The results are an exact criterion for ancestry in terms of $3$-adic balls (Lemma~\ref{lem:ancestor}), an exact factorization of survivor words at their suffix records (Proposition~\ref{prop:factor}), and from these a parameter-free prediction for the mean number of ancestors, for the mean number of immediate predecessors in each residue class modulo~$3$, and for the mean size of a family tree (Proposition~\ref{prop:means}). The complete distribution of the number of predecessors and of the size of a family tree is then obtained from the covering of $\mathbb Z_3$ by these balls (Proposition~\ref{prop:treelaw}). The predictions are compared with all $21\,995$ odd integers $n<2^{35}$ with $\sg(n)>150$ in Section~\ref{sec:fam-num}.
+
+\subsection{Notation and a worked example}
+Write $g=\ln3$, $h=\ln2$, $\kappa=g/h$. A \emph{word} of length $s$ is $w=(a_1,\dots,a_s)$ with $a_i\ge1$, with partial sums $K_j=a_1+\dots+a_j$, $K=K_s$, heights $H_j=jg-hK_j$ and translation constant
+\[
+C(w)=\sum_{j=1}^{s}3^{\,s-j}2^{K_{j-1}}\qquad(K_0=0),
+\]
+so that for an odd integer $n$ whose first $s$ accelerated Collatz steps have valuations $w$, the value after $s$ steps is $T^s(n)=(3^sn+C(w))/2^K$. Since $3^j\ne2^{K_j}$, $H_j\ne0$. Let $\Om_s$ be the set of words of length $s$ with $H_j>0$ for $1\le j\le s$, and $\Om=\bigcup_{s\ge1}\Om_s$; the empty word is not included. A word of $\Om_s$ is a \emph{survivor word}, and $\Om$ is closed under taking prefixes. For $R\ge1$ let $\mathcal L_R$ be the set of odd $n\ge1$ whose first $R$ valuations form a word of $\Om_R$, that is, $\sg(n)>R$ in the notation of Section~\ref{sec:integers}; and $\mathcal L_R(M)=\mathcal L_R\cap[1,M)$.
+
+\medskip
+\noindent\textbf{Example.} Take $x=13$. Then $11\to17\to13$ is an orbit segment, since $3\cdot11+1=34=2\cdot17$ and $3\cdot17+1=52=4\cdot13$, with word $w=(1,2)$: $K=3$, $H_1=g-h>0$, $H_2=2g-3h=0.118>0$, so $w\in\Om_2$, and $C(w)=3\cdot1+2^{1}=5$. The recovery of $11$ from $13$ is
+\[
+n'=\frac{2^{K}x-C(w)}{3^{s}}=\frac{8\cdot13-5}{9}=11 .
+\]
+Lemma~\ref{lem:ancestor} says that this works if and only if $13\equiv\bar x(w):=C(w)\,2^{-K}\pmod{3^s}$, that is, $13\equiv5\cdot8^{-1}\equiv5\cdot8\equiv4\pmod 9$, which is true.
+
+\subsection{The ancestor criterion}
+\begin{lemma}[Ancestor criterion]\label{lem:ancestor}
+Let $x$ be an odd positive integer and $w$ a word of length $s$ with total $K$. There is an odd positive integer $n'$ with $T^s(n')=x$ whose first $s$ valuations are $w$ if and only if
+\[
+2^{K}x\equiv C(w)\pmod{3^s}\qquad\text{and}\qquad 2^Kx>C(w).
+\]
+In that case $n'=(2^Kx-C(w))/3^s$ is unique. The first condition says that $x$ lies in the $3$-adic ball $B(w)=\bar x(w)+3^s\mathbb Z_3$ with $\bar x(w)=C(w)2^{-K}$.
+\end{lemma}
+\begin{proof}
+($\Rightarrow$) If $n'$ exists then $3^sn'+C(w)=2^Kx$, which gives the congruence, and $n'\ge1$ gives $2^Kx\ge C(w)+3^s>C(w)$.
+
+($\Leftarrow$) Put $n'=(2^Kx-C(w))/3^s$. It is an integer by the congruence and positive by the inequality. It is odd: $C(w)$ is odd, because in the sum defining it the term $j=1$ is $3^{s-1}$ (odd) and every other term contains $2^{K_{j-1}}$ with $K_{j-1}\ge1$, while $2^Kx$ is even. Define $x_0=n'$ and $x_j=(3^jn'+C(a_1..a_j))/2^{K_j}$. We show that every $x_j$ is an odd integer with $x_j=(3x_{j-1}+1)/2^{a_j}$, which shows that $n'$ has first valuations $w$ and that $T^s(n')=x$. For a prefix of length $j$, the identity $C(w)=3^{s-j}C(a_1..a_j)+2^{K_j}C(a_{j+1}..a_s)$ gives
+\[
+3^sn'+C(w)=3^{s-j}\bigl(3^jn'+C(a_1..a_j)\bigr)+2^{K_j}C(a_{j+1}..a_s),
+\]
+and the left side equals $2^Kx$, divisible by $2^{K_j}$. Since $3$ is a unit modulo $2^{K_j}$, $2^{K_j}$ divides $3^jn'+C(a_1..a_j)$, so $x_j\in\mathbb Z$. By the recursion for $C$ one has $x_j=(3x_{j-1}+1)/2^{a_j}$. Finally $x_s=x$ is odd; if $x_j$ is an integer and $x_{j+1}=(3x_j+1)/2^{a_{j+1}}$ is an integer with $a_{j+1}\ge1$ then $3x_j+1$ is even, so $x_j$ is odd. Descending from $j=s$ shows that all $x_j$, including $x_0=n'$, are odd, and the valuation of $3x_{j-1}+1$ is exactly $a_j$ because $x_j$ is odd. Uniqueness is clear from the formula.
+\end{proof}
+
+\begin{remark}\label{rem:balls}
+Two balls $B(w)$ and $B(w')$ of $\mathbb Z_3$ are either nested or disjoint, since $\mathbb Z_3$ is ultrametric, and $B(w)$ has Haar measure $3^{-s}$. Moreover $C(w)\not\equiv0\pmod 3$, since modulo $3$ only the term $j=s$ survives and equals $2^{K_{s-1}}$. Hence $\bar x(w)\not\equiv 0\pmod 3$ for every word, and
+\[
+\bar x(w)\equiv 2^{-a_s}\equiv(-1)^{a_s}\pmod 3 .
+\]
+Thus an integer divisible by $3$ has no ancestors at all, an integer $x\equiv2\pmod3$ can only have ancestors whose last valuation $a_s$ is odd, and $x\equiv1\pmod3$ only ones with $a_s$ even. These three classes are the first level of a $3$-adic tree that plays, for ancestors, the role that the cylinder tree plays for forward words.
+\end{remark}
+
+\subsection{Ancestors that are themselves long survivors}
+\begin{lemma}[Survivor ancestors]\label{lem:survanc}
+Let $x\in\mathcal L_R(M)$, let $w\in\Om_s$, and let $n'$ be the ancestor of $x$ with word $w$ given by Lemma~\ref{lem:ancestor}. Then:
+\begin{enumerate}
+\item[(a)] $n'\in\mathcal L_R(M)$ and $n'<x$; moreover, given the congruence of Lemma~\ref{lem:ancestor}, $n'\ge1$ holds if and only if $x>\tfrac13L(w)e^{H_s}$, where $L(w)=\sum_{i=0}^{s-1}e^{-H_i}$ and $H_0=0$.
+\item[(b)] For $0<j<s$ put $x_j=T^j(n')$. If the suffix $a_{j+1}\cdots a_s$ lies in $\Om$, then $x_j\in\mathcal L_R$. Conversely, if $s-j\le R$ and $x_j\in\mathcal L_R$, then that suffix lies in $\Om$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The word of $n'$ is $w$ followed by the word of $x$. For $j\le s$ the heights are those of $w$, positive because $w\in\Om_s$. For $j=s+i$ the height is $H_s(w)+H_i(x)$, where $H_i(x)$ is the height of the first $i$ valuations of $x$, positive for $i\le R$ because $x\in\mathcal L_R$. Hence the word of $n'$ lies in $\Om_{R}$ and $n'\in\mathcal L_R$. Since $H_s>0$ we have $2^K<3^s$, and $n'=(2^Kx-C)/3^s<x$ is equivalent to $x(2^K-3^s)<C$, which holds. Finally $C(w)/3^s=L(w)/3$ (the sum defining $C$ divided by $3^s$), so $n'=e^{-H_s}x-L(w)/3$, which is positive exactly when $x>(L(w)/3)e^{H_s}$.
+
+(b) The valuations of $x_j$ are $a_{j+1},\dots,a_s$ followed by those of $x$. If the suffix is in $\Om$ then $H_s-H_j>0$ and the heights of $x_j$ at times $i\le s-j$ are $H_{j+i}-H_j>0$, and at times $s-j+i$ they are $(H_s-H_j)+H_i(x)>0$; so $x_j\in\mathcal L_R$. Conversely, if $s-j\le R$ and $x_j\in\mathcal L_R$, then the heights at times $i\le s-j$ are positive, which says that the suffix is in $\Om$.
+\end{proof}
+
+\begin{lemma}[Summability]\label{lem:G}
+Put $G_s=3^{-s}|\Om_s|$ and $G=\sum_{s\ge1}G_s$. Then $G_s\le\rho^s$, where $\rho=e^{F(1)}\approx0.946505$ is the constant of Part~II, and so $G\le\rho/(1-\rho)<17.7$. Numerically $G=1.07108$.
+\end{lemma}
+\begin{proof}
+Write $3^{-s}|\Om_s|=\sum_{w\in\Om_s}2^{-K}e^{-H_s}=\mathbb E_{\mathbb P}\bigl[e^{-H_s};\Om_s\bigr]$ where under $\mathbb P$ the valuations are i.i.d. with $\mathbb P(a=k)=2^{-k}$. Under the tilted law $\mathbb Q$ with mean valuation $\kappa$, Proposition~\ref{prop:tilt} gives $d\mathbb P/d\mathbb Q=\rho^se^{-\theta_*H_s}$ on words of length $s$. Hence $3^{-s}|\Om_s|=\rho^s\,\mathbb E_{\mathbb Q}[e^{-(1+\theta_*)H_s};\Om_s]\le\rho^s$, because $H_s>0$ on $\Om_s$.
+\end{proof}
+The sharper behavior is $G_s\asymp\rho^ss^{-3/2}$: numerically $G_s\rho^{-s}s^{3/2}$ lies between $0.89$ and $1.29$ for $10\le s\le300$, oscillating with the fractional part of $s\kappa$ as the prefactor $\Phi$ of Section~\ref{sec:SA} does. The expectation $\mathbb E_{\mathbb Q}[e^{-(1+\theta_*)H_s};\Om_s]$ is a Laplace transform at the wall of a walk conditioned to stay positive, the same quantity that governs Theorem~\ref{thm:prefactor}; only the bound $G_s\le\rho^s$ is used below. The value $G=1.07108$ is computed by the recursion $S_s[K]=\tfrac13\sum_{a\ge1}S_{s-1}[K-a]$ restricted to $K<s\kappa$, which counts $|\Om_s|3^{-s}$ in $O(s\cdot s\kappa)$ operations.
+
+\subsection{Suffix records and the factorization of survivor words}
+Call $w\in\Om_s$ \emph{primitive} if no proper nonempty suffix of $w$ lies in $\Om$; the set of primitive words is $\mathrm{Prim}$. A proper suffix $a_{j+1}\cdots a_s$ lies in $\Om$ exactly when the walk $H$ stays strictly above its value $H_j$ on $j<i\le s$, that is, when $j$ is a time of a \emph{future minimum} of $H$ on $[j,s]$, in the strict sense. In the orbit of $n'$ this has an arithmetic meaning: by Lemma~\ref{lem:survanc}(b), when $x\in\mathcal L_R$ and $s\le R$, the point $x_j=T^j(n')$ lies in $\mathcal L_R$ if and only if the suffix of $w$ from $j+1$ lies in $\Om$. Primitive words are therefore the words along which the orbit of $n'$ does \emph{not} pass through an intermediate long survivor before reaching $x$.
+
+\begin{proposition}[Suffix factorization]\label{prop:factor}
+Every $w\in\Om$ factors uniquely as $w=uv$ with $u\in\mathrm{Prim}$ and $v\in\Om\cup\{\varnothing\}$, namely $v$ is the longest proper suffix of $w$ that lies in $\Om$ ($v=\varnothing$ if there is none). Conversely every such concatenation lies in $\Om$. Consequently, with $\Omega(z)=\sum_{s\ge1}|\Om_s|z^s$ and $\Pi(z)=\sum_{s\ge1}|\mathrm{Prim}_s|z^s$,
+\[
+\Omega(z)=\Pi(z)\bigl(1+\Omega(z)\bigr),\qquad\text{so}\qquad \Pi(z)=\frac{\Omega(z)}{1+\Omega(z)},
+\]
+and at $z=1/3$, $\;m:=\Pi(1/3)=G/(1+G)$.
+\end{proposition}
+\begin{proof}
+Let $w=(a_1,\dots,a_s)\in\Om_s$ and let $v$ be its longest proper suffix in $\Om$, say $v=a_{j+1}\cdots a_s$ with $j\ge1$ minimal, or $v=\varnothing$ and $j=s$. Put $u=a_1\cdots a_j$. Then $u\in\Om_j$, being a prefix of $w$. Suppose that $u$ had a proper suffix $a_{i+1}\cdots a_j\in\Om$ with $1\le i<j$. For $t\ge0$ with $j+t\le s$ we have $H_{j+t}-H_i=(H_{j+t}-H_j)+(H_j-H_i)$. The first bracket is $>0$ for $t\ge1$ by $v\in\Om$, and is $0$ for $t=0$. The second bracket is $>0$ since $a_{i+1}\cdots a_j\in\Om$. Hence all increments of $a_{i+1}\cdots a_s$ are positive, so $a_{i+1}\cdots a_s\in\Om$ and it is a longer proper suffix than $v$, a contradiction. So $u\in\mathrm{Prim}$.
+
+Conversely let $u\in\mathrm{Prim}_j$ and $v\in\Om_{t}\cup\{\varnothing\}$. Heights of $uv$ at times $j+i$ are $H_j(u)+H_i(v)>0$, so $uv\in\Om$. If $uv$ had a proper suffix in $\Om$ starting at $i$ with $1\le i<j$, its prefix of length $j-i$ is a suffix of $u$ lying in $\Om$ (prefix closure of $\Om$), contradicting primitivity of $u$. So $v$ is the longest proper suffix of $uv$ in $\Om$, which gives uniqueness and the converse.
+
+Weights $z^{|w|}$ are multiplicative under concatenation, which gives the series identity: $\Om=\mathrm{Prim}\cdot(\{\varnothing\}\cup\Om)$.
+\end{proof}
+
+\subsection{Predictions for long survivors}
+The exact statements above are combined with one probabilistic input. By Lemma~\ref{lem:ancestor} the number of ancestors of $x$ at depth $s$ with word in a set $W$ is the number of $w\in W$ with $x\in B(w)$ (and the positivity condition of Lemma~\ref{lem:survanc}(a), which excludes only the words with $e^{H_s}$ comparable to $x$, of total weight $O(s/x)$ by the tilt bound in the proof of Lemma~\ref{lem:G}). Over a complete residue system modulo $3^s$ this number averages to $|W|3^{-s}$ exactly (each residue class is hit once, and the parity of $x$ is independent of its class modulo $3^s$). The input is that the long survivors are not special for this average.
+
+\begin{hypothesis}[3-adic transfer]\label{hyp:E3}
+For $R\ge1$, $M$ large and $s\le s_0$, and for every set $W$ of words of length~$s$,
+\[
+\#\{(x,w)\in\mathcal L_R(M)\times W:\ x\in B(w)\}=\bigl(1+o(1)\bigr)\,|\mathcal L_R(M)|\,|W|\,3^{-s}.
+\]
+\end{hypothesis}
+This is the exact analogue, for the residues of the \emph{end points} of long orbits, of the Haar transfer of Part~I for their starting points; it corresponds to the equidistribution modulo powers of $3$ of the Syracuse random variable studied in \citep{tao}. It is tested below.
+
+\begin{proposition}[Mean numbers]\label{prop:means}
+Assume Hypothesis~\ref{hyp:E3} for all $s\le s_0$ with $s_0$ so large that $\sum_{s>s_0}G_s$ is negligible. Then for $x$ uniform in $\mathcal L_R(M)$:
+\begin{enumerate}
+\item[(i)] the expected number of ancestors of $x$ in $\mathcal L_R(M)$ with survivor words is $G$;
+\item[(ii)] the expected number of immediate predecessors, that is, survivor ancestors whose word is primitive (for $s\le R$ this means that the orbit of $n'$ does not meet $\mathcal L_R(M)$ between $n'$ and $x$), is $m=G/(1+G)$;
+\item[(iii)] writing $\Omega^{\mathrm{odd}},\Omega^{\mathrm{even}}$ for the weighted counts of words according to the parity of the last valuation, the expected number of immediate predecessors of $x$ equals $0$ if $x\equiv0$, $\;3\,\Omega^{\mathrm{even}}/(1+G)$ if $x\equiv1$, and $3\,\Omega^{\mathrm{odd}}/(1+G)$ if $x\equiv2\pmod 3$, each class having asymptotic share $1/3$;
+\item[(iv)] if every element of the list has at most one successor, that is, a first later orbit point in the list, then the proportion of elements with no successor (roots of the forest of long survivors) is $1-m$ and the mean tree size is $1/(1-m)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) By Lemmas~\ref{lem:ancestor} and~\ref{lem:survanc} the survivor ancestors of $x$ at depth $s$ are in bijection with the $w\in\Om_s$ with $x\in B(w)$ and positive $n'$; Hypothesis~\ref{hyp:E3} with $W=\Om_s$ gives the mean $|\Om_s|3^{-s}=G_s$, and one sums over $s$ using Lemma~\ref{lem:G}.
+
+(ii) By Lemma~\ref{lem:survanc}(b) an ancestor with word $w$ has an intermediate point $x_j\in\mathcal L_R$ if (and, for $s\le R$, only if) the suffix of $w$ after position $j$ lies in $\Om$, so the immediate predecessors are the primitive words. The mean is the sum over $s$ of $3^{-s}|\mathrm{Prim}_s|=\Pi(1/3)$, and Proposition~\ref{prop:factor} evaluates it.
+
+(iii) By Remark~\ref{rem:balls}, $x\in B(w)$ forces $x\equiv(-1)^{a_s}$, so the classes decouple: conditionally on the class of $x$, the probability for a given word with the right parity is $3^{1-s}$, which gives the factor~$3$. For the parity-resolved sums, let $\mathrm{Prim}^{o},\mathrm{Prim}^{e}$ and $\Om^o,\Om^e$ be the sums by last-letter parity. In the factorization $w=uv$ the last letter of $w$ is that of $v$ if $v\ne\varnothing$ and that of $u$ otherwise, so $\Om^{o}=\mathrm{Prim}^{o}+\mathrm{Prim}\,\Om^{o}$, which gives $\mathrm{Prim}^o=\Om^o/(1+\Omega)$, and likewise for even.
+
+(iv) Each non-root has exactly one successor, so the number of edges is $N-\#\text{roots}$; it is also the number of (element, immediate predecessor) pairs, whose mean per element is $m$ by (ii). Thus $\#\text{roots}=N(1-m)$ and the mean tree size is $N/\#\text{roots}=1/(1-m)$.
+\end{proof}
+
+\begin{remark}
+In (iv) no probabilistic input beyond (ii) is used: given (ii), both statements are bookkeeping on a forest. The offspring law itself is not Poisson. By (iii) it is a mixture over the three classes modulo $3$: it is identically $0$ on one third of the elements, and on the class $x\equiv2\pmod3$ it is at least $1$ because the word $(1)\in\Om_1$ always contributes the predecessor $(2x-1)/3$. The law of the number of predecessors is the distribution of the number of balls $B(w)$, $w\in\mathrm{Prim}$, that contain a uniformly chosen point of $\mathbb Z_3$; since balls are nested or disjoint this is a multiplicity of a covering of $\mathbb Z_3$ by a tree of balls, and it is a finite computation at each depth.
+\end{remark}
+
+\subsection{Numerical comparison}\label{sec:fam-num}
+The list $\mathcal L_{150}(2^{35})$ contains $21\,995$ odd integers, while the ensemble predicts $2^{34}Z_{150}(1,0)=22\,037$ (ratio $0.998$). Ancestry was determined from the first $400$ steps of the orbit of each element. Table~\ref{tab:fam1} compares Proposition~\ref{prop:means} with the data; no parameter has been fitted.
+\begin{table}[ht]\centering\small
+\begin{tabular}{lcc}
+\toprule
+quantity & predicted & observed\\
+\midrule
+ancestors per element (all depths), $G$ & $1.0711$ & $1.0627$\\
+immediate predecessors per element, $m=G/(1+G)$ & $0.5172$ & $0.5175$\\
+proportion of roots, $1-m$ & $0.4828$ & $0.4825$\\
+mean tree size, $1/(1-m)$ & $2.071$ & $2.073$\\
+predecessors if $x\equiv0\pmod 3$ & $0$ & $0$\\
+predecessors if $x\equiv1\pmod 3$ & $0.4520$ & $0.4538$\\
+predecessors if $x\equiv2\pmod 3$ & $1.0995$ & $1.0964$\\
+share of the classes modulo $3$ & $\tfrac13$ each & $0.3337,\,0.3315,\,0.3348$\\
+\bottomrule
+\end{tabular}
+\caption{Ancestry among the long survivors $\mathcal L_{150}(2^{35})$.}\label{tab:fam1}
+\end{table}
+The depth profile is also reproduced: the observed number of depth-$s$ ancestors per element against $G_s=3^{-s}|\Om_s|$ is $0.3348/0.3333$, $0.2208/0.2222$, $0.1084/0.1111$, $0.0834/0.0864$, $0.0485/0.0494$ for $s=1,\dots,5$, and $0.0155/0.0163$, $0.0070/0.0076$, $0.0043/0.0039$, $0.0013/0.0012$ for $s=10,15,20,30$.
+
+\paragraph{Clusters and the long tail of the sieve.} Joining two integers when their orbits share a point during the first $150$ steps (a coarser relation than the forest above, since it includes cousins that merge at a point outside the list) groups the $21\,995$ integers into $7\,591$ families of mean size $2.90$. Among the integers with $\sg>300$ there are $12$, and they form a \emph{single} family; for $\sg>275$ there are $20$ integers in $4$ families, and for $\sg>250$ there are $54$ integers in $15$ families. The excess of Table~\ref{tab:sieve} at $r\ge250$ is therefore one or a few events, and the Poisson yardstick, which treats the integers as independent, overstates its significance. For the $21\,995$ integers, the mid-path heights $H_j$ at six checkpoints between $j=30$ and $j=150$ differ from the exact ensemble mean by at most $2.2$ cluster-robust standard errors (families as clusters); with independent errors the largest deviation would have appeared as $4.8$ standard errors. The first $d$ valuations of the list fill the cylinders of Section~\ref{sec:flow} exactly as the recursion predicts, with $\chi^2/\mathrm{dof}$ between $0.6$ and $1.0$ for $d=4,\dots,14$ (up to $15\,760$ cylinders for the $592\,659$ integers with $\sg>100$).
+
+\subsection{The offspring law and the tree-size law}\label{sec:treelaw}
+Proposition~\ref{prop:means} fixes the mean number of immediate predecessors. The full distribution is a property of the covering of $\mathbb Z_3$ by the balls of primitive words, and it differs sharply from the Poisson law that independent predecessors of the same mean would give. Two reasons were isolated in the Remark above: one third of the elements have no predecessor at all, and another third have at least one. A third reason concerns trees rather than single elements: the predecessors of one element $x$ are not independent copies of each other. The balls $B(w)$ that contain $x$ are nested, and the predecessors $\varphi_w(x)$ defined below share digits of $x$. The tree below $x$ is therefore a branching process whose offspring are functions of the $3$-adic digits of the parent, not a Galton--Watson process, and its size law is obtained by recursion on digits rather than by Lagrange inversion.
+
+\paragraph{The covering model.} For a primitive word $w\in\mathrm{Prim}_s$ of weight $K$ put
+\[
+\varphi_w:B(w)\to\mathbb Z_3,\qquad \varphi_w(x)=\frac{2^{K}x-C(w)}{3^{s}},
+\]
+the $3$-adic version of the recovery formula of Lemma~\ref{lem:ancestor}. For $D\ge1$ let $\mathrm{Prim}_{\le D}=\bigcup_{s\le D}\mathrm{Prim}_s$ and define, for $x\in\mathbb Z_3$,
+\[
+K_D(x)=\#\{w\in\mathrm{Prim}_{\le D}:\ x\in B(w)\},\qquad
+T_D(x)=1+\sum_{\substack{w\in\mathrm{Prim}_{\le D}\\ x\in B(w)}}T_D\bigl(\varphi_w(x)\bigr),
+\]
+where $T_D(x)\in\{1,2,\dots\}\cup\{\infty\}$ is the number of nodes of the tree generated from $x$ (the sum over all generations of the descendants; the recursion is the statement that a node consists of itself and the trees of its children). Let $K=\lim_DK_D$ and $T=\lim_DT_D$; both limits are monotone.
+
+\begin{lemma}[Renewal]\label{lem:renewal}
+For $w\in\mathrm{Prim}_s$ the map $\varphi_w$ is a bijection of $B(w)$ onto $\mathbb Z_3$, and for every integrable $f$
+\[
+\int_{B(w)}f(\varphi_w(x))\,dx=3^{-s}\int_{\mathbb Z_3}f(y)\,dy,
+\]
+where $dx$ is the Haar measure of total mass~$1$. In words: conditionally on $x\in B(w)$, the predecessor $\varphi_w(x)$ is again Haar distributed.
+\end{lemma}
+\begin{proof}
+Every $x\in B(w)$ is $x=\bar x+3^st$ with $t\in\mathbb Z_3$ and $\bar x=C(w)2^{-K}$ taken modulo $3^s$ (any lift). Then $2^Kx-C=(2^K\bar x-C)+2^K3^st$, and by the choice of $\bar x$ the first bracket is divisible by $3^s$, say $2^K\bar x-C=3^sc_0$ with $c_0\in\mathbb Z_3$. Hence $\varphi_w(x)=c_0+2^Kt$. Since $2$ is a unit of $\mathbb Z_3$, the map $t\mapsto c_0+2^Kt$ is a measure preserving bijection of $\mathbb Z_3$, and $x\mapsto t$ maps $B(w)$ onto $\mathbb Z_3$ and divides Haar measure by $3^s$.
+\end{proof}
+
+\begin{proposition}[Offspring law and tree size in the covering model]\label{prop:treelaw}
+Let $m_D=\sum_{s\le D}3^{-s}|\mathrm{Prim}_s|$, so that $m_D\uparrow m=G/(1+G)<1$.
+\begin{enumerate}[(i)]
+\item $\mathbb E\,K_D=m_D$, and $K_D=0$ on the class $x\equiv0\pmod3$.
+\item $\mathbb E\,T_D=1/(1-m_D)$. In particular $T_D<\infty$ almost surely, and $\mathbb E\,T=1/(1-m)$.
+\item The events $\{K_D=k\}$ and $\{T_D=t\}$ are determined by $x$ modulo $3^{D}$ and $3^{tD}$ respectively; they are unions of residue classes.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\mathbb E\,K_D=\sum_{w}\mathrm{Haar}(B(w))=\sum_{s\le D}3^{-s}|\mathrm{Prim}_s|$, and $B(w)\subset\{x\equiv\pm1\pmod3\}$ by Remark~\ref{rem:balls}.
+
+(ii) Let $N_g(x)$ be the number of descendants of $x$ in generation $g$, so that $T_D=\sum_{g\ge0}N_g$ and $N_0=1$. By the recursion, $N_g(x)=\sum_{w:\,x\in B(w)}N_{g-1}(\varphi_w(x))$, and Lemma~\ref{lem:renewal} gives
+\[
+\mathbb E\,N_g=\sum_{w\in\mathrm{Prim}_{\le D}}\int_{B(w)}N_{g-1}(\varphi_w(x))\,dx=\sum_{w}3^{-s(w)}\,\mathbb E\,N_{g-1}=m_D\,\mathbb E\,N_{g-1}.
+\]
+This is linearity of expectation only; no independence between siblings is used, which is why the argument survives the fact that siblings are strongly dependent. Hence $\mathbb E\,N_g=m_D^{\,g}$ and $\mathbb E\,T_D=\sum_gm_D^{\,g}=1/(1-m_D)$. Letting $D\to\infty$ and using monotone convergence gives $\mathbb E\,T=1/(1-m)$.
+
+(iii) The value of $K_D(x)$ depends on $x$ modulo $3^s$ for $s\le D$. To decide whether $T_D(x)=t$ one explores the tree node by node, stopping as soon as more than $t$ nodes have appeared. Examining a node means reading its residue modulo $3^{D}$. If the node is $x$ itself, this uses $D$ trits of $x$. If $y=\varphi_w(x)$ with $w\in\mathrm{Prim}_s$, then $y\bmod3^{D}$ is determined by $x\bmod3^{D+s}$, since $3^sy=2^Kx-C$; more generally a node reached through a chain of balls of lengths $s_1,\dots,s_j$ is read from $x$ modulo $3^{D+s_1+\dots+s_j}$. A tree with at most $t$ nodes has chains of at most $t-1$ edges and $s_i\le D$, so $x$ modulo $3^{tD}$ suffices.
+\end{proof}
+
+By (iii), the law of $K_D$ and of $T_D$ can be tested against the integers as soon as the residues of the integers are known to be equidistributed to the corresponding modulus. For the elements of the list this is Hypothesis~\ref{hyp:E3} in its full form; for the family trees, which are counted from their roots, the corresponding statement for the roots is needed. We record both.
+
+\begin{hypothesis}[$3$-adic transfer, full form]\label{hyp:E3full}
+For each fixed $T$, as $M\to\infty$ the residues modulo $3^T$ of the elements of $\mathcal L_R(M)$, and of the roots of its forest, are asymptotically equidistributed among the $3^T$ classes.
+\end{hypothesis}
+Hypothesis~\ref{hyp:E3} is the part of this statement that concerns the classes $B(w)$. The roots are the elements with no successor in the list, a property of the forward orbit of $x$, whereas the tree below $x$ is read from the digits of $x$ in base~$3$; the hypothesis says that these two aspects are asymptotically independent, which is the same entrance/exit decoupling as in Section~\ref{sec:flow}. The class shares modulo~$3$ in Table~\ref{tab:fam1} are the first test; the comparison below tests the digits up to $3^{20}$ jointly.
+
+\paragraph{Computation.} The distributions of $K$ and $T$ are not given here in closed form, but the model is an explicit finite object at each depth, and was evaluated as follows. All survivor words of length at most $D=20$ are enumerated ($|\Om_{20}|=13\,472\,296$), the primitive ones are retained, and each primitive word is stored as the pair (residue $\bar x(w)$ modulo $3^s$, data $(K,C)$) in a table sorted by residue. For a $3$-adic integer $x$, represented by its first $60$ trits, the balls containing $x$ are found by looking up $x$ modulo $3^s$ for $s=1,\dots,20$, which gives $K_D(x)$, and the children are computed by the formula for $\varphi_w$; the tree is explored recursively. The number of trits is reduced by $s$ at each generation, and a node with fewer than $D$ trits is examined only to the available depth (this affects $730$ of $3\cdot10^6$ trees, a proportion of $2.4\cdot10^{-4}$). Sampling $x$ uniformly modulo $3^{60}$ then gives the laws of $K_{20}$ and $T_{20}$ with standard errors below $1.2\cdot10^{-4}$ for $2\cdot10^{7}$ samples of $K$ and $2.9\cdot10^{-4}$ for $3\cdot10^6$ trees. Truncating at depth $20$ omits the balls of primitive words of length above $20$, of total mass $m-m_{20}=0.5172-0.5122=0.0050$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lccc}
+\toprule
+number of predecessors $k$ & observed & covering model, $D=20$ & Poisson$(m)$\\
+\midrule
+$0$ & $0.5312$ & $0.5323$ & $0.5962$\\
+$1$ & $0.4296$ & $0.4306$ & $0.3083$\\
+$2$ & $0.0313$ & $0.0305$ & $0.0797$\\
+$3$ & $0.0064$ & $0.0059$ & $0.0137$\\
+$\ge4$ & $0.0014$ & $0.0007$ & $0.0020$\\
+\midrule
+mean & $0.5175$ & $0.5122$ & $0.5172$\\
+variance & $0.3710$ & $0.3552$ & $0.5172$\\
+mean given $x\equiv1\pmod3$ & $0.4538$ & $0.4438$ & ---\\
+mean given $x\equiv2\pmod3$ & $1.0964$ & $1.0929$ & ---\\
+$P(K=0\mid x\equiv1)$ & $0.5958$ & $0.5967$ & ---\\
+$P(K=0\mid x\equiv2)$ & $0$ & $0$ & ---\\
+\midrule
+$\chi^2$ (4 dof) of the five classes & --- & $17.4$ & $1941.6$\\
+\bottomrule
+\end{tabular}
+\caption{Number of immediate predecessors of the $21\,995$ elements of $\mathcal L_{150}(2^{35})$ against the covering model. The class means predicted by Proposition~\ref{prop:means}(iii) with the untruncated sums are $0.4520$ and $1.0995$.}\label{tab:fam2}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lccc}
+\toprule
+tree size & observed & covering model, $D=20$ & Borel$(m)$\\
+\midrule
+$1$ & $0.5253$ & $0.5325$ & $0.5962$\\
+$2$ & $0.2426$ & $0.2353$ & $0.1838$\\
+$3$ & $0.1094$ & $0.1108$ & $0.0850$\\
+$4$ & $0.0487$ & $0.0488$ & $0.0466$\\
+$5$ & $0.0256$ & $0.0262$ & $0.0281$\\
+$6$ & $0.0149$ & $0.0148$ & $0.0179$\\
+$7$ & $0.0088$ & $0.0096$ & $0.0120$\\
+$8$ & $0.0087$ & $0.0064$ & $0.0082$\\
+$9$ & $0.0049$ & $0.0045$ & $0.0058$\\
+$10$ & $0.0024$ & $0.0031$ & $0.0041$\\
+$\ge11$ & $0.0088$ & $0.0080$ & $0.0122$\\
+\midrule
+mean size & $2.073$ & $2.050$ & $2.071$\\
+$\chi^2$ (10 dof) & --- & $16.2$ & $401.5$\\
+\bottomrule
+\end{tabular}
+\caption{Sizes of the $10\,612$ trees of the forest of $\mathcal L_{150}(2^{35})$ against the covering model.}\label{tab:fam3}
+\end{table}
+
+The covering model reproduces the whole offspring law and the whole tree-size law (Tables~\ref{tab:fam2} and~\ref{tab:fam3}), with no fitted parameter, while the Poisson and Borel laws with the same mean are rejected by a wide margin. The two $\chi^2$ statistics treat the elements, respectively the trees, as independent, which overstates their significance because of the clustering seen in the previous paragraph; they should be read as a measure of distance rather than as $p$-values. The visible discrepancies are the ones the truncation predicts: the model's mean number of predecessors is $0.5122$ instead of $0.5172$, the missing mass $0.0050$ sits in the balls of words of length above~$20$, and the observed proportion of elements with four or more predecessors ($0.0014$, that is $31$ of the $21\,995$ elements) is above the model's ($0.0007$); this class is the one that the deeper balls feed, and the sample is too small to separate the truncation from a fluctuation. The mean size of the model's trees is $2.050$ against the exact value $1/(1-m)=2.071$ for the same reason. The observed class means ($0.4538$ and $1.0964$) are within $0.3\%$ of the untruncated predictions of Proposition~\ref{prop:means}(iii) ($0.4520$ and $1.0995$) and differ from the truncated model by the missing mass.
+
+The under-dispersion of the offspring law (variance $0.355$ against $0.517$ for a Poisson law of the same mean) has a simple origin. For $x\equiv2\pmod 3$ the word $(1)$ always contributes the predecessor $(2x-1)/3$, so the offspring number is at least one and mostly equal to one; for $x\equiv1\pmod3$ it is $0$ with probability $0.597$; for $x\equiv0\pmod 3$ it is zero. A mixture of three narrow laws centred at $0$, $0.44$ and $1.09$ has a smaller variance than a Poisson law with the overall mean. The consequence for trees is that a tree has size $1$ less often than the Borel law says and size $2$ more often: an element has no predecessor with probability $0.532$, not $e^{-m}=0.596$.
