@@ -7,7 +7,7 @@ Part III of a series on the statistical mechanics of Collatz trajectories on the
 | Part | Title | Code and Lean |
 |---|---|---|
 | I | A denominator-weighted thermodynamic formalism for the Collatz map ([arXiv:2612.19161](https://arxiv.org/abs/2612.19161)) | [collatz-paper1-lean](https://github.com/umdsid/collatz-paper1-lean) |
-| II | Collatz survivor histories as a random walk with a wall | [collatz-paper2-lean](https://github.com/umdsid/collatz-paper2-lean) |
+| II | Collatz survivor histories as a random walk with a wall ([arXiv:2612.47507](https://arxiv.org/abs/2612.47507)) | [collatz-paper2-lean](https://github.com/umdsid/collatz-paper2-lean) |
 | III | this repository | |
 
 ## What this part is about
